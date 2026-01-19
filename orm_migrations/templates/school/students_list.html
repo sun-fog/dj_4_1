@@ -1,0 +1,29 @@
+{% extends "school/base.html" %}
+{% load static %}
+
+{% block title %}Список учеников{% endblock %}
+{% block content %}
+<div class="row">
+  <ul>
+    {% for student in object_list %}
+    <li>
+      <strong>{{ student.name }}</strong>
+      (класс {{ student.group }})
+
+      <br>
+      <span class="teachers-label">Преподаватели:</span>
+
+      {% if student.teachers.exists %}
+      <ul class="list-unstyled mt-1">
+        {% for teacher in student.teachers.all %}
+        <li>{{ teacher.name }} <small class="text-muted">({{ teacher.subject }})</small></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <span class="text-muted">не назначены</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
